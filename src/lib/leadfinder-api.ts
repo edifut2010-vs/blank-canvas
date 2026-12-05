@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { describeProviderError, diagnoseMapsKey } from "./leadfinder-errors";
+import { buildWebsitePrompt } from "./website-prompt";
 
 // Secrets are read ONLY inside .handler() bodies. On Cloudflare Workers (nodejs_compat)
 // the runtime populates process.env per request; locally Vite loads .env. Never use VITE_ for these.
@@ -144,6 +145,8 @@ function sectorInstructions(category: string): string {
 export const generateWithAI = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => AiSchema.parse(d))
   .handler(async ({ data }) => {
+    if (data.task === "website") return { text: buildWebsitePrompt(data.lead) };
+
     const key = readEnv("AI_API_KEY");
     if (!key) throw new Error("AI_API_KEY não está configurada nos Secrets do projeto.");
     const base = readEnv("AI_BASE_URL", "https://api.openai.com/v1").replace(/\/$/, "");
@@ -152,7 +155,7 @@ export const generateWithAI = createServerFn({ method: "POST" })
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
       body: JSON.stringify({
         model: readEnv("AI_MODEL", "gpt-4o-mini"),
-        temperature: data.task === "website" ? 0.65 : 0.45,
+        temperature: 0.45,
         messages: [
           {
             role: "system",

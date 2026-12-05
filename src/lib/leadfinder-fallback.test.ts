@@ -19,7 +19,7 @@ describe("offline AI fallback", () => {
     const result = generateOfflineContent({ task: "analysis", lead });
     expect(result).toContain("Café Central");
     expect(result).toContain("Não foi feita uma inspeção visual");
-    expect(result).toContain("Não inventes");
+    expect(result).toContain("não devem ser presumidos");
   });
 
   it("creates a detailed website brief from the lead data", () => {
@@ -34,7 +34,7 @@ describe("offline AI fallback", () => {
       task: "outreach",
       lead,
       language: "Português de Portugal",
-      channel: "Email",
+      channel: "WhatsApp",
       tone: "Profissional",
     });
     expect(result).toContain("GUIÃO DE CONVERSA");
