@@ -47,4 +47,26 @@ describe("website prompt business data", () => {
     expect(result).toContain("• Telefone: NÃO DISPONÍVEL — pesquisar no Google Maps (telefone): https://maps.google.com/?cid=1");
     expect(result).toContain("pesquisar no Google Maps (horário de funcionamento)");
   });
+
+  it("embeds real Maps images and forbids replacing them with stock photos", () => {
+    const result = buildWebsitePrompt({
+      name: "Café X",
+      photos: [{
+        name: "places/cafe-x/photos/1",
+        url: "https://lh3.googleusercontent.com/places/cafe-real",
+        attributions: [{ displayName: "Autor Real", uri: "https://maps.google.com/contrib/1" }],
+      }],
+    });
+    expect(result).toContain("FOTO 1 — https://lh3.googleusercontent.com/places/cafe-real");
+    expect(result).toContain("Crédito: Autor Real");
+    expect(result).toContain("NÃO uses fotografias de stock");
+    expect(result).toContain("hero");
+  });
+
+  it("requires distinctive art direction rather than a generic template", () => {
+    const result = buildWebsitePrompt({ name: "Oficina X", category: "Oficina" });
+    expect(result).toContain("direção de arte específica para este negócio");
+    expect(result).toContain("composição editorial assimétrica");
+    expect(result).toContain("Nada de gradientes roxo/azul genéricos");
+  });
 });

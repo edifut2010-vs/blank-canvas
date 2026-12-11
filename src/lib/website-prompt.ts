@@ -9,7 +9,11 @@ export type WebsitePromptLead = {
   mapsUrl?: string;
   hours?: string[];
   location?: { latitude?: number; longitude?: number } | null;
-  photos?: unknown[];
+  photos?: Array<{
+    name?: string;
+    url?: string;
+    attributions?: Array<{ displayName?: string; uri?: string }>;
+  }>;
 };
 
 const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : "");

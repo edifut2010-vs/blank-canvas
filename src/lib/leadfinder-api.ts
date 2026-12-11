@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { describeProviderError, diagnoseMapsKey } from "./leadfinder-errors";
 import { buildWebsitePrompt } from "./website-prompt";
+import { resolvePlacePhotos } from "./place-photos";
 
 // Secrets are read ONLY inside .handler() bodies. On Cloudflare Workers (nodejs_compat)
 // the runtime populates process.env per request; locally Vite loads .env. Never use VITE_ for these.
