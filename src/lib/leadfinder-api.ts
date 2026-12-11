@@ -146,7 +146,16 @@ function sectorInstructions(category: string): string {
 export const generateWithAI = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => AiSchema.parse(d))
   .handler(async ({ data }) => {
-    if (data.task === "website") return { text: buildWebsitePrompt(data.lead) };
+    if (data.task === "website") {
+      const headers = mapsHeaders("places.photos");
+      const photos = headers ? await resolvePlacePhotos(data.lead.photos, headers) : [];
+      return {
+        text: buildWebsitePrompt({
+          ...data.lead,
+          photos: photos.length ? photos : data.lead.photos,
+        }),
+      };
+    }
 
     const key = readEnv("AI_API_KEY");
     if (!key) throw new Error("AI_API_KEY não está configurada nos Secrets do projeto.");
