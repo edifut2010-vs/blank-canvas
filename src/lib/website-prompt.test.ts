@@ -41,4 +41,10 @@ describe("website prompt business data", () => {
     expect(result).toContain("• Avaliação Google: 4.2/5 (37 avaliações)");
     expect(result).not.toContain("King & Queen Grill");
   });
+
+  it("asks to search Google Maps for missing information", () => {
+    const result = buildWebsitePrompt({ name: "Café X", mapsUrl: "https://maps.google.com/?cid=1", hours: [] });
+    expect(result).toContain("• Telefone: NÃO DISPONÍVEL — pesquisar no Google Maps (telefone): https://maps.google.com/?cid=1");
+    expect(result).toContain("pesquisar no Google Maps (horário de funcionamento)");
+  });
 });
