@@ -45,8 +45,19 @@ export function buildWebsitePrompt(lead: WebsitePromptLead): string {
       : search("coordenadas");
   const photoCount = Array.isArray(lead.photos) ? lead.photos.length : 0;
   const photos = photoCount
-    ? `${photoCount} fotografias disponíveis no Google Maps — descarregar/usar as autorizadas e observar nelas produtos, espaço e ambiente`
+    ? `${photoCount} fotografias disponíveis no Google Maps — consultar as referências reais apresentadas na secção de fotografias abaixo`
     : search("fotografias do espaço, produtos e serviços");
+  const photoReferences = photoCount
+    ? lead.photos!.map((photo, index) => {
+        const url = str(photo.url);
+        const attribution = Array.isArray(photo.attributions)
+          ? photo.attributions.map((item) => str(item.displayName)).filter(Boolean).join(", ")
+          : "";
+        return url
+          ? String(index + 1) + ". " + url + (attribution ? " — atribuição: " + attribution : "")
+          : String(index + 1) + ". Fotografia referenciada no Google Maps, mas o endereço da imagem não foi resolvido.";
+      }).join("\n")
+    : "Não foram devolvidas fotografias para esta ficha. Pesquisar imagens reais na ficha Google Maps antes de criar a galeria.";
 
   return [
     `PROMPT DE CRIAÇÃO DE WEBSITE — ${name}`,
@@ -66,20 +77,28 @@ export function buildWebsitePrompt(lead: WebsitePromptLead): string {
     hours,
     `• Fotografias: ${photos}`,
     "",
+    "FOTOGRAFIAS REAIS DO GOOGLE MAPS — REFERÊNCIAS",
+    photoReferences,
+    "Usa estas imagens como referências visuais reais do estabelecimento. Analisa o que está efetivamente visível e seleciona as melhores para hero, galeria e secções relevantes. Não substituas estas imagens por fotografias genéricas nem inventes produtos/serviços. Se o construtor não conseguir abrir diretamente os endereços, volta a obter as fotografias pela ficha Google Maps usando o nome do negócio. Respeita as atribuições e as condições de utilização das imagens; não removas créditos obrigatórios.",
+    "",
     "INFORMAÇÃO A PESQUISAR NO GOOGLE MAPS ANTES DE CRIAR",
     `Abre a ficha${mapsUrl ? ` (${mapsUrl})` : ` de "${name}"`} e recolhe: serviços/produtos e menu reais, preços se publicados, fotografias de qualidade, texto das avaliações mais elogiadas (para extrair os pontos fortes), atributos (estacionamento, acessibilidade, esplanada, takeaway, reservas, pagamentos), redes sociais e e-mail. Tudo o que não for encontrado fica como campo editável marcado [A CONFIRMAR]. Nunca inventes serviços, preços, prémios, certificações, testemunhos ou horários.`,
     "",
     "OBJETIVO",
     "Transformar visitantes locais em contactos, reservas ou pedidos de orçamento. Em 5 segundos o visitante deve perceber o que o negócio faz, onde fica, porque confiar e como contactar.",
     "",
-    "DIREÇÃO VISUAL PREMIUM",
-    "• Identidade própria e memorável adequada ao setor: paleta de 2–3 cores com um acento forte, contraste WCAG AA.",
-    "• Tipografia de carácter: uma display elegante para títulos (ex.: serif moderna ou grotesk expressiva) e uma sans muito legível para texto; escala tipográfica generosa.",
-    "• Hero de ecrã inteiro com fotografia real de alta qualidade, título curto e forte, subtítulo com a localização e dois CTAs (principal e secundário).",
-    "• Layout editorial com bastante espaço em branco, grelha consistente, secções alternadas e cantos/sombras subtis.",
-    "• Microinterações discretas: revelação suave ao fazer scroll, estados de hover e foco cuidados, transições de 200–300 ms; respeitar prefers-reduced-motion.",
-    "• Ícones de linha coerentes, fotografias com tratamento de cor uniforme e texto alternativo descritivo.",
-    "• Evitar clichés: gradientes genéricos, stock óbvio, excesso de cartões iguais.",
+    "DIREÇÃO VISUAL PREMIUM — DESIGN À MEDIDA",
+    "Antes de desenhar, interpreta o setor, o posicionamento provável e as fotografias reais fornecidas. Cria um conceito visual próprio para este negócio; não uses a mesma composição, paleta ou estilo em todos os websites.",
+    "• Define um conceito criativo concreto (ex.: editorial gastronómico, atelier contemporâneo, oficina técnica robusta, wellness minimalista), explicando em 2–3 frases a atmosfera e a sensação que deve transmitir.",
+    "• Escolhe uma paleta específica com 3–5 cores e códigos HEX: fundo, superfície, texto, cor principal e acento. Garante contraste WCAG AA e usa as cores com intenção, não como decoração aleatória.",
+    "• Escolhe duas famílias tipográficas complementares disponíveis na web: uma fonte de títulos com personalidade e uma fonte de leitura. Define escala clara para H1, H2, corpo, legendas e botões.",
+    "• Cria um sistema visual consistente: grelha, largura máxima, espaçamento, raios, sombras, bordas, estilo de botões, estados hover/focus e iconografia. Evita que todos os blocos pareçam cartões repetidos.",
+    "• Hero com composição marcante e hierarquia forte: fotografia real do negócio em destaque, overlay apenas se melhorar a leitura, título específico, texto curto e CTA principal visível. Não uses um hero genérico com gradiente.",
+    "• Usa composições variadas e intencionais: secções editoriais assimétricas, grelhas de imagem, faixas de destaque, blocos de texto curtos e áreas de prova social quando existirem dados reais.",
+    "• Define uma direção fotográfica coerente: proporções, recortes, tratamento de cor, enquadramentos e regras para desktop/mobile. Dá prioridade às fotografias reais do Google Maps listadas neste prompt.",
+    "• Inclui detalhes de acabamento: microinterações discretas, transições de 180–300 ms, estados de hover/focus, feedback de formulários e respeito por prefers-reduced-motion.",
+    "• O resultado deve parecer um projeto de estúdio/agência feito especificamente para este negócio. Proíbe layouts genéricos, excesso de cartões iguais, gradientes sem propósito, ícones decorativos em excesso, imagens de stock irrelevantes e secções vazias.",
+    "• Entrega uma composição responsiva com personalidade: desktop não deve ser apenas uma versão alargada do mobile; adapta grelha, escala e hierarquia a cada breakpoint.",
     "",
     "ESTRUTURA E PÁGINAS",
     "1. Início: hero, faixa de confiança (avaliação Google real, anos/atributos confirmados), destaques de serviços, galeria curta, avaliações reais, localização e CTA final.",
