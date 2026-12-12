@@ -96,76 +96,126 @@ function outreachInLanguage(lead: OfflineLead, language: string, channel: string
     tone === "Muito curto" ? "Posso enviar a ideia?" :
     "Faria sentido agendarmos uma breve conversa para avaliar esta possibilidade?";
   if (channel === "Email") {
+    const opening = tone === "Direto"
+      ? "Escrevo-vos porque acredito que existe uma oportunidade concreta para melhorar a forma como os clientes encontram e conhecem a " + name + "."
+      : tone === "Informal"
+      ? "Estive a conhecer um pouco melhor a " + name + " e surgiu-me uma ideia que gostava de vos apresentar."
+      : tone === "Amigável"
+      ? "Espero que esteja tudo bem convosco. Gostava de vos apresentar uma ideia que poderá ser útil para a " + name + "."
+      : tone === "Muito curto"
+      ? "Tenho uma ideia simples para melhorar a apresentação online da " + name + "."
+      : tone === "Persuasivo"
+      ? "Acredito que a " + name + " pode valorizar ainda mais a forma como apresenta os seus produtos e serviços online, tornando mais simples o primeiro contacto de novos clientes."
+      : "O meu nome é [O TEU NOME] e estou a contactar-vos com uma proposta para reforçar a presença digital da " + name + ".";
+    const value = tone === "Muito curto"
+      ? "Um website profissional pode reunir informação essencial, apresentar os serviços confirmados e facilitar pedidos de contacto."
+      : "A proposta passa por criar um website pensado para a realidade da empresa: uma apresentação clara da oferta, imagens relevantes, informação prática e formas simples de contacto. Antes de avançar, gostaria de perceber o que é mais importante para vocês e que serviços ou produtos querem destacar.";
     return [
-      "ASSUNTO: Uma ideia para a presença online da " + name, "",
-      (tone === "Amigável" ? "Olá! Espero que esteja tudo bem com a equipa da " + name + "." : tone === "Direto" ? "Exmos. Senhores," : tone === "Informal" ? "Olá, equipa da " + name + "! Tudo bem?" : tone === "Muito curto" ? "Olá, equipa da " + name + "," : "Olá, equipa da " + name + ","), "",
-      (tone === "Persuasivo" ? "Tenho uma ideia que poderá ajudar a " + name + " a apresentar melhor os seus serviços e a transformar mais visitas online em contactos. " : tone === "Direto" ? "Contacto-vos para perceber se faz sentido melhorar a apresentação digital da vossa empresa de " + business + ". " : tone === "Muito curto" ? "Sou [O TEU NOME] e tenho uma ideia para a presença online da vossa empresa. " : "O meu nome é [O TEU NOME]. Encontrei a vossa empresa de " + business + " em " + address + " e gostaria de partilhar uma ideia para reforçar a forma como os clientes descobrem o vosso negócio. "),
-      (tone === "Amigável" ? "Gostava de conhecer melhor o vosso trabalho: " : tone === "Informal" ? "Queria perceber melhor como funciona o vosso negócio: " : tone === "Direto" ? "Para avaliar a oportunidade, gostava de saber: " : "Gostava de perceber "), "quais são os principais produtos/serviços que pretendem destacar e como recebem atualmente pedidos de informação ou marcações.",
-      (tone === "Persuasivo" ? "Um website bem pensado pode tornar essa informação mais fácil de encontrar, valorizar fotografias reais e simplificar o contacto de potenciais clientes. " : tone === "Muito curto" ? "Um website à medida pode organizar essa informação e facilitar os contactos. " : "Um website à medida poderia organizar essa informação, apresentar fotografias reais e facilitar contactos. "), "A proposta seria construída apenas com os serviços e dados que confirmarem.",
-      "Posso preparar um conceito visual inicial e, caso faça sentido, enviar uma proposta com âmbito, funcionalidades, prazo e preço transparentes, sem compromisso.", "",
-      (tone === "Direto" ? "Podemos agendar 10 minutos esta semana? " : tone === "Informal" ? "Que dizem? Falamos 10 minutos esta semana? " : tone === "Muito curto" ? "Posso enviar uma ideia inicial? " : tone === "Persuasivo" ? "Faria sentido vermos como esta solução pode ajudar a empresa? " : "Faria sentido uma breve chamada de 10 minutos esta semana? "), "Em alternativa, posso enviar primeiro alguns exemplos por email.", "",
+      "EMAIL COMERCIAL — proposta personalizada", "",
+      "ASSUNTO: Uma ideia para dar maior visibilidade à " + name, "",
+      "Olá, equipa da " + name + ",", "",
+      opening, "",
+      "Gostava de vos colocar duas questões: quais são os produtos ou serviços que gostariam de dar mais destaque? E quando um potencial cliente procura essa informação online, qual é a melhor forma de a encontrar e entrar em contacto convosco?", "",
+      value, "",
+      "Se houver interesse, posso preparar uma primeira proposta visual com estrutura, funcionalidades, prazo e investimento discriminados. Assim conseguem avaliar a ideia com toda a informação, sem qualquer compromisso.", "",
+      tone === "Direto" ? "Podemos falar durante 10 minutos esta semana? Se preferirem, enviem-me apenas o melhor contacto para dar seguimento." : tone === "Muito curto" ? "Posso enviar uma primeira ideia para analisarem?" : tone === "Informal" ? "Que vos parece? Preferem trocar algumas ideias por email ou marcar uma chamada rápida?" : "Faria sentido agendarmos uma breve conversa de 10 minutos? Em alternativa, posso enviar-vos primeiro uma ideia inicial por email.", "",
       "Com os melhores cumprimentos,",
       "[O TEU NOME]",
       "[CONTACTO / PORTFÓLIO]", "",
-      "SEGUIMENTO (2–3 dias depois): Olá, volto apenas a esta mensagem para saber se tiveram oportunidade de a consultar. Posso enviar um resumo breve da ideia, se for útil.",
-      "ÚLTIMO SEGUIMENTO: Não quero insistir, por isso esta será a minha última mensagem. Obrigado pelo vosso tempo e continuação de bom trabalho.", "",
+      "SEGUIMENTO — 2 a 3 dias depois",
+      "Olá, equipa da " + name + ". Retomo o contacto para saber se tiveram oportunidade de ler a minha proposta. Caso seja útil, posso enviar um resumo com um exemplo de estrutura adaptada ao vosso negócio.", "",
+      "ÚLTIMO CONTACTO",
+      "Volto apenas uma última vez para não ser insistente. Se melhorar a presença online da empresa for uma prioridade no futuro, terei todo o gosto em conversar. Obrigado pela atenção.", "",
       styleNote
     ].join("\n");
   }
   if (channel === "Instagram") {
+    const first = tone === "Muito curto"
+      ? "Olá! Tenho uma ideia para a " + name + " que gostava de vos mostrar. Posso enviar?"
+      : tone === "Direto"
+      ? "Olá! Sou [O TEU NOME]. Estou a contactar-vos porque posso ajudar a apresentar melhor a oferta da " + name + " online. Quem será a pessoa certa para falar sobre isso?"
+      : tone === "Informal"
+      ? "Olá! Tudo bem? Sou [O TEU NOME]. Queria fazer-vos uma pergunta rápida sobre a forma como mostram o vosso trabalho online."
+      : tone === "Persuasivo"
+      ? "Olá! A " + name + " tem uma oportunidade interessante para valorizar a sua apresentação online. Posso explicar-vos uma ideia em poucas palavras?"
+      : tone === "Amigável"
+      ? "Olá! Espero que esteja tudo bem por aí 😊 Sou [O TEU NOME] e gostava de vos fazer uma pergunta rápida sobre a " + name + "."
+      : "Olá! Sou [O TEU NOME]. Gostaria de falar com a pessoa responsável pela presença online da " + name + ".";
     return [
-      "INSTAGRAM DM — sequência de mensagens", "",
-      "1. PRIMEIRA DM",
-      isShort
-        ? "Olá! Sou [O TEU NOME]. Tenho uma ideia simples para apresentar melhor a " + name + " online. Posso explicar?"
-        : toneGreeting + " Sou [O TEU NOME]. Encontrei a " + name + " (" + business + ") e gostava de colocar uma questão rápida sobre a vossa presença online. É com alguém responsável que estou a falar?", "",
-      "2. SE RESPONDEREM",
-      "Quais são os produtos ou serviços que gostariam que os clientes conhecessem melhor? Há algum detalhe do menu, catálogo, trabalhos ou processo de marcação que seja importante mostrar?",
-      "3. PROPOSTA (só depois de perceber a necessidade)",
-      "A minha ideia seria criar um website visual e simples, adaptado à identidade da " + name + ", para reunir informação confirmada e facilitar pedidos de contacto. Posso enviar um exemplo de direção visual, sem compromisso.",
-      "4. FECHO",
-      "Preferem que envie uma ideia por aqui ou que combinemos uma chamada curta?",
-      "5. SEGUIMENTO",
-      "Após 2–3 dias: Olá! Passo só para saber se faz sentido enviar-vos aquela ideia. Sem pressão.",
-      "Última mensagem: Não quero incomodar. Fico disponível se quiserem retomar o assunto no futuro. Obrigado!",
+      "INSTAGRAM — abordagem por DM", "",
+      "1. PRIMEIRA MENSAGEM",
+      first, "",
+      "2. SE RESPONDEREM COM INTERESSE",
+      "Obrigado pela resposta! Para não vos enviar uma proposta genérica, gostava de perceber: que produtos, serviços ou trabalhos querem que os novos clientes conheçam primeiro? Há alguma informação que vos perguntem frequentemente por mensagem?", "",
+      "3. APRESENTAR A IDEIA",
+      "A minha sugestão é criar uma página/website próprio, visual e adaptado à identidade da " + name + ", onde a informação importante esteja organizada e seja fácil de consultar no telemóvel. As redes sociais continuam a ter o seu papel; o website funcionaria como um ponto central com os detalhes que os clientes precisam de encontrar.", "",
+      "4. PEDIR PERMISSÃO PARA O PRÓXIMO PASSO",
+      tone === "Direto" ? "Posso enviar-vos uma proposta visual inicial?" : tone === "Muito curto" ? "Querem ver um exemplo?" : "Se fizer sentido, posso enviar-vos um exemplo de direção visual pensado para o vosso negócio. Preferem receber por aqui ou por email?", "",
+      "5. SE PEDIREM MAIS INFORMAÇÕES",
+      "Claro! Posso explicar o processo e preparar uma proposta com o que está incluído, prazo e preço. Para a adaptar corretamente, só preciso de saber quais são as áreas que querem destacar.", "",
+      "6. SE NÃO RESPONDEREM",
+      "Após 2–3 dias: Olá! Passo só para confirmar se viram a minha mensagem. Se não for uma prioridade neste momento, não há qualquer problema.", "",
+      "Última mensagem: Não volto a incomodar. Se quiserem explorar esta ideia mais tarde, estou disponível. Obrigado!", "",
       styleNote
     ].join("\n");
   }
   if (channel === "Facebook") {
+    const opener = tone === "Direto"
+      ? "Boa tarde. Contacto a " + name + " para apresentar uma possível melhoria na vossa presença digital. Podem indicar-me quem acompanha este assunto?"
+      : tone === "Informal"
+      ? "Olá! Tudo bem convosco? Queria fazer-vos uma pergunta rápida sobre a página e a presença online da " + name + "."
+      : tone === "Muito curto"
+      ? "Olá! Posso enviar-vos uma ideia para a presença online da " + name + "?"
+      : tone === "Persuasivo"
+      ? "Olá! Tenho uma sugestão que pode ajudar mais pessoas a conhecerem a oferta da " + name + " e a entrar em contacto convosco."
+      : tone === "Amigável"
+      ? "Olá! Espero que esteja tudo bem com a equipa da " + name + ". Gostava de partilhar convosco uma ideia que talvez vos seja útil."
+      : "Olá, boa tarde. O meu nome é [O TEU NOME] e gostaria de falar com a pessoa responsável pela comunicação da " + name + ".";
     return [
-      "FACEBOOK MESSENGER — conversa sugerida", "",
+      "FACEBOOK MESSENGER — conversa comercial", "",
       "1. ABERTURA",
-      toneGreeting + " Estou a falar com a pessoa responsável pela " + name + "? Chamo-me [O TEU NOME] e encontrei o vosso negócio de " + business + " em " + address + ". Gostava de partilhar uma ideia relacionada com a vossa presença online.",
-      "2. PERGUNTAS NATURAIS",
-      "Quais são os produtos/serviços que mais gostariam de destacar? Como é que os clientes consultam atualmente essa informação e vos contactam? Existe algum detalhe que seja importante explicar melhor?",
-      "3. PROPOSTA",
-      "Com essa informação, poderia preparar um conceito de website adaptado à " + name + ", com conteúdo confirmado, imagens relevantes e contactos fáceis de encontrar. O objetivo é complementar os canais que já utilizam.",
-      "4. PRÓXIMO PASSO",
-      "Faria sentido enviar-vos uma primeira ideia visual por aqui ou preferem uma chamada rápida? " + toneCTA,
-      "5. SEGUIMENTO",
-      "Após 2–3 dias: Olá! Só queria confirmar se conseguiram ver a minha mensagem. Posso enviar um resumo curto, se for conveniente.",
-      "Última mensagem: Não quero insistir. Obrigado pela atenção e continuação de bom trabalho.",
+      opener, "",
+      "2. PERCEBER A NECESSIDADE",
+      "Obrigado! Gostava de perceber como apresentam atualmente os vossos produtos ou serviços a quem ainda não conhece a empresa. Que informação é mais importante para os clientes? E que tipo de perguntas recebem mais vezes através do Facebook?", "",
+      "3. LIGAR A IDEIA AO NEGÓCIO",
+      "Com base no que me disserem, posso propor um website que complemente a página de Facebook: uma apresentação organizada da empresa, uma área dedicada aos serviços/produtos confirmados, informação prática e um caminho simples para pedidos de contacto.", "",
+      "4. CONVIDAR A CONTINUAR",
+      tone === "Direto" ? "Quem será a pessoa indicada para analisar uma proposta deste género?" : tone === "Muito curto" ? "Posso enviar-vos um exemplo?" : "Se estiverem disponíveis, posso preparar uma ideia inicial e enviá-la por aqui. Será mais cómodo continuar a conversa no Messenger ou preferem email?", "",
+      "5. QUANDO DEMONSTRAREM INTERESSE",
+      "Perfeito. Para preparar algo adequado, digam-me quais são os serviços/produtos prioritários, que público pretendem alcançar e se existe alguma funcionalidade importante, como pedidos de orçamento, reservas ou marcações — apenas as que realmente utilizam.", "",
+      "6. SEGUIMENTO",
+      "Após 2–3 dias: Olá! Estou só a retomar a nossa conversa para saber se faz sentido enviar a ideia que referi. Posso fazê-lo sem compromisso.", "",
+      "Último contacto: Não quero ser insistente. Obrigado pelo vosso tempo; fico disponível se quiserem retomar o assunto.", "",
       styleNote
     ].join("\n");
   }
   if (channel === "LinkedIn") {
+    const invite = tone === "Muito curto"
+      ? "Olá. Gostava de adicionar a " + name + " à minha rede para partilhar uma ideia sobre presença digital."
+      : tone === "Informal"
+      ? "Olá! Encontrei o vosso perfil e achei interessante conhecer melhor o trabalho da " + name + ". Gostava de me ligar convosco."
+      : tone === "Direto"
+      ? "Olá. Trabalho em soluções web para empresas e gostaria de estabelecer contacto com a pessoa responsável pela presença digital da " + name + "."
+      : tone === "Persuasivo"
+      ? "Olá. Gostava de me ligar para partilhar uma perspetiva sobre como uma presença digital mais estruturada pode apoiar a visibilidade e aquisição de clientes da " + name + "."
+      : tone === "Amigável"
+      ? "Olá! Espero que esteja tudo bem. Gostava de estabelecer contacto e conhecer melhor o percurso da " + name + "."
+      : "Olá. Gostaria de adicionar-vos à minha rede para uma possível troca de ideias sobre comunicação e presença digital.";
     return [
-      "LINKEDIN — contacto B2B", "",
+      "LINKEDIN — prospeção B2B", "",
       "1. NOTA DE LIGAÇÃO",
-      isShort
-        ? "Olá! Gostava de me ligar para trocar uma ideia sobre a presença digital da " + name + ". Obrigado."
-        : toneGreeting + " Encontrei o perfil da " + name + " e gostaria de estabelecer contacto. Trabalho na criação de websites profissionais e seria interessante trocar algumas ideias sobre apresentação digital e captação de contactos.",
+      invite, "",
       "2. MENSAGEM APÓS ACEITAÇÃO",
-      (tone === "Amigável" ? "Muito obrigado por aceitar! Espero que possamos trocar algumas ideias úteis para a " + name + "." : tone === "Direto" ? "Obrigado por aceitar. Gostaria de perceber se a presença digital é uma prioridade atual para a " + name + "." : tone === "Informal" ? "Obrigado por aceitar o convite! Gostava de conhecer um pouco melhor os planos da " + name + "." : "Obrigado por aceitar o contacto. Gostava de compreender as prioridades atuais da " + name + " na apresentação dos seus produtos/serviços e na comunicação com potenciais clientes."),
-      "3. DESCOBERTA",
-      (tone === "Persuasivo" ? "Que áreas têm maior potencial de crescimento? Que informação gostariam que um potencial cliente encontrasse logo ao conhecer a empresa? " : tone === "Direto" ? "Que serviços pretendem destacar? Como recebem atualmente pedidos de informação ou orçamento? " : tone === "Muito curto" ? "Que serviços querem destacar e como recebem novos contactos? " : "Que serviços ou áreas pretendem destacar? Como apresentam atualmente essa informação a novos clientes? "), "Há algum processo de pedido de informação, orçamento ou marcação que gostassem de simplificar?",
+      "Obrigado por aceitar o convite. O motivo do meu contacto é perceber se a " + name + " tem atualmente algum objetivo relacionado com a apresentação dos seus serviços, geração de oportunidades ou simplificação do contacto com novos clientes.", "",
+      "3. PERGUNTAS DE CONTEXTO",
+      "Quais são as áreas de negócio que pretendem desenvolver? Como é que um potencial cliente conhece hoje a vossa oferta e encontra informação detalhada? Existe algum passo do processo comercial que gostassem de tornar mais simples?", "",
       "4. PROPOSTA DE VALOR",
-      (tone === "Persuasivo" ? "Uma presença digital bem estruturada pode valorizar a oferta da empresa e facilitar a conversão de visitantes em contactos. " : tone === "Informal" ? "A ideia seria criar algo simples de usar, com a identidade da empresa e a informação que os clientes realmente procuram. " : "Com base nas prioridades que indicar, posso preparar um conceito de website à medida, com estrutura, conteúdo e funcionalidades adequados ao negócio. "), "Antes de qualquer decisão, apresentaria âmbito, prazo e investimento de forma transparente.",
-      "5. FECHO",
-      (tone === "Direto" ? "Podemos agendar 10 minutos para perceber se existe uma oportunidade concreta?" : tone === "Muito curto" ? "Faz sentido uma breve conversa?" : tone === "Informal" ? "Que lhe parece? Marcamos uma conversa rápida?" : tone === "Persuasivo" ? "Estaria disponível para explorar como isto poderia trazer valor à empresa?" : "Faria sentido uma conversa breve de 10–15 minutos, ou prefere receber primeiro um resumo da abordagem?"),
-      "6. SEGUIMENTO",
-      "Após 2–3 dias: Olá, retomo o contacto para saber se teve oportunidade de ver a minha mensagem. Terei todo o gosto em enviar um resumo objetivo.",
-      "Último seguimento: Não quero ocupar mais o seu tempo. Obrigado pela atenção e fico disponível caso este tema seja relevante no futuro.",
+      "Desenvolvo conceitos de websites profissionais ajustados ao posicionamento e às necessidades de cada empresa. A ideia não é propor apenas uma página visual: é estruturar a informação, destacar a oferta confirmada e criar percursos claros para pedidos de contacto, orçamento ou marcação, quando aplicável.", "",
+      "5. PRÓXIMO PASSO",
+      tone === "Direto" ? "Se este tema estiver na vossa agenda, podemos marcar uma conversa de 10 minutos para avaliar a pertinência?" : tone === "Muito curto" ? "Faz sentido conversarmos brevemente?" : "Caso seja uma prioridade, terei todo o gosto em partilhar uma proposta inicial. Seria conveniente uma conversa breve de 10 a 15 minutos?", "",
+      "6. SE NÃO HOUVER RESPOSTA",
+      "Após 3–4 dias: Olá. Retomo brevemente o contacto para saber se teve oportunidade de ver a minha mensagem. Se não for uma prioridade atual, compreendo perfeitamente.", "",
+      "Último seguimento: Não pretendo ocupar mais o seu tempo. Obrigado pela atenção e fico disponível caso este tema venha a ser relevante.", "",
       styleNote
     ].join("\n");
   }
