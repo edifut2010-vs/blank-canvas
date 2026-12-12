@@ -79,6 +79,99 @@ function outreachInLanguage(lead: OfflineLead, language: string, channel: string
       "Personaliza [TU NOMBRE], confirma los datos y no inventes servicios, precios ni resultados. Adapta cada mensaje a las respuestas."
     ].join("\n");
   }
+  const styleNote = "Estilo aplicado: " + tone + ". A voz e o ritmo devem refletir este estilo em todo o texto.";
+  const isShort = tone === "Muito curto";
+  if (channel === "Email") {
+    return [
+      "ASSUNTO: Uma ideia para a presença online da " + name, "",
+      "Olá, equipa da " + name + ",", "",
+      "O meu nome é [O TEU NOME]. Encontrei a vossa empresa de " + business + " em " + address + " e gostaria de vos apresentar uma ideia para reforçar a forma como os clientes descobrem e conhecem o vosso negócio.",
+      "Gostava de perceber quais são os vossos principais produtos/serviços, o que pretendem promover e como recebem atualmente pedidos de informação ou marcações.",
+      "Um website à medida poderia organizar essa informação, apresentar fotografias reais e facilitar contactos. A proposta seria construída apenas com os serviços e dados que confirmarem.",
+      "Posso preparar um conceito visual inicial e, caso faça sentido, enviar uma proposta com âmbito, funcionalidades, prazo e preço transparentes, sem compromisso.", "",
+      "Faria sentido uma breve chamada de 10 minutos esta semana? Em alternativa, posso enviar primeiro alguns exemplos por email.", "",
+      "Com os melhores cumprimentos,",
+      "[O TEU NOME]",
+      "[CONTACTO / PORTFÓLIO]", "",
+      "SEGUIMENTO (2–3 dias depois): Olá, volto apenas a esta mensagem para saber se tiveram oportunidade de a consultar. Posso enviar um resumo breve da ideia, se for útil.",
+      "ÚLTIMO SEGUIMENTO: Não quero insistir, por isso esta será a minha última mensagem. Obrigado pelo vosso tempo e continuação de bom trabalho.", "",
+      styleNote
+    ].join("\n");
+  }
+  if (channel === "Instagram") {
+    return [
+      "INSTAGRAM DM — sequência de mensagens", "",
+      "1. PRIMEIRA DM",
+      isShort
+        ? "Olá! Sou [O TEU NOME]. Tenho uma ideia simples para apresentar melhor a " + name + " online. Posso explicar?"
+        : "Olá! Tudo bem? Sou [O TEU NOME]. Encontrei a " + name + ", negócio de " + business + " em " + address + ", e gostava de colocar uma questão rápida sobre a forma como apresentam os vossos serviços/produtos online. É com alguém responsável que estou a falar?", "",
+      "2. SE RESPONDEREM",
+      "Quais são os produtos ou serviços que gostariam que os clientes conhecessem melhor? Há algum detalhe do menu, catálogo, trabalhos ou processo de marcação que seja importante mostrar?",
+      "3. PROPOSTA (só depois de perceber a necessidade)",
+      "A minha ideia seria criar um website visual e simples, adaptado à identidade da " + name + ", para reunir informação confirmada e facilitar pedidos de contacto. Posso enviar um exemplo de direção visual, sem compromisso.",
+      "4. FECHO",
+      "Preferem que envie uma ideia por aqui ou que combinemos uma chamada curta?",
+      "5. SEGUIMENTO",
+      "Após 2–3 dias: Olá! Passo só para saber se faz sentido enviar-vos aquela ideia. Sem pressão.",
+      "Última mensagem: Não quero incomodar. Fico disponível se quiserem retomar o assunto no futuro. Obrigado!",
+      styleNote
+    ].join("\n");
+  }
+  if (channel === "Facebook") {
+    return [
+      "FACEBOOK MESSENGER — conversa sugerida", "",
+      "1. ABERTURA",
+      "Olá! Tudo bem? Estou a falar com a pessoa responsável pela " + name + "? Chamo-me [O TEU NOME] e encontrei o vosso negócio de " + business + " em " + address + ". Gostava de partilhar uma ideia relacionada com a vossa presença online.",
+      "2. PERGUNTAS NATURAIS",
+      "Quais são os produtos/serviços que mais gostariam de destacar? Como é que os clientes consultam atualmente essa informação e vos contactam? Existe algum detalhe que seja importante explicar melhor?",
+      "3. PROPOSTA",
+      "Com essa informação, poderia preparar um conceito de website adaptado à " + name + ", com conteúdo confirmado, imagens relevantes e contactos fáceis de encontrar. O objetivo é complementar os canais que já utilizam.",
+      "4. PRÓXIMO PASSO",
+      "Faria sentido enviar-vos uma primeira ideia visual por aqui ou preferem uma chamada rápida?",
+      "5. SEGUIMENTO",
+      "Após 2–3 dias: Olá! Só queria confirmar se conseguiram ver a minha mensagem. Posso enviar um resumo curto, se for conveniente.",
+      "Última mensagem: Não quero insistir. Obrigado pela atenção e continuação de bom trabalho.",
+      styleNote
+    ].join("\n");
+  }
+  if (channel === "LinkedIn") {
+    return [
+      "LINKEDIN — contacto B2B", "",
+      "1. NOTA DE LIGAÇÃO",
+      isShort
+        ? "Olá! Gostava de me ligar para trocar uma ideia sobre a presença digital da " + name + ". Obrigado."
+        : "Olá! Encontrei o perfil da " + name + " e gostaria de estabelecer contacto. Trabalho na criação de websites profissionais e seria interessante trocar algumas ideias sobre apresentação digital e captação de contactos.",
+      "2. MENSAGEM APÓS ACEITAÇÃO",
+      "Obrigado por aceitar o contacto. Gostava de compreender quais são as prioridades atuais da " + name + " na apresentação dos seus produtos/serviços e na comunicação com potenciais clientes.",
+      "3. DESCOBERTA",
+      "Que serviços ou áreas pretendem destacar? Como apresentam atualmente essa informação a novos clientes? Há algum processo de pedido de informação, orçamento ou marcação que gostassem de simplificar?",
+      "4. PROPOSTA DE VALOR",
+      "Com base nas prioridades que indicar, posso preparar um conceito de website à medida, com estrutura, conteúdo e funcionalidades adequados ao negócio. Antes de qualquer decisão, apresentaria âmbito, prazo e investimento de forma transparente.",
+      "5. FECHO",
+      "Faria sentido uma conversa breve de 10–15 minutos, ou prefere receber primeiro um resumo da abordagem?",
+      "6. SEGUIMENTO",
+      "Após 2–3 dias: Olá, retomo o contacto para saber se teve oportunidade de ver a minha mensagem. Terei todo o gosto em enviar um resumo objetivo.",
+      "Último seguimento: Não quero ocupar mais o seu tempo. Obrigado pela atenção e fico disponível caso este tema seja relevante no futuro.",
+      styleNote
+    ].join("\n");
+  }
+  if (channel === "WhatsApp" && isShort) {
+    return [
+      "WHATSAPP — abordagem curta", "",
+      "1. PRIMEIRA MENSAGEM",
+      "Olá! Estou a falar com o responsável pela " + name + "? Sou [O TEU NOME]. Tenho uma ideia para apresentar melhor o vosso negócio online. Posso explicar em poucas palavras?",
+      "2. SE HOUVER INTERESSE",
+      "Quais são os produtos/serviços que mais gostariam de destacar? Há algum detalhe importante que os clientes devam conseguir consultar facilmente?",
+      "3. PROPOSTA",
+      "Posso preparar um conceito visual de website adaptado à " + name + ", com informação confirmada e contactos simples. Depois envio âmbito, prazo e preço, sem compromisso.",
+      "4. FECHO",
+      "Preferem receber uma ideia por aqui ou marcar uma chamada rápida?",
+      "5. SEGUIMENTO",
+      "Após 2–3 dias: Olá! Ainda faz sentido enviar-vos aquela ideia? Sem pressão.",
+      "Último contacto: Não quero incomodar. Obrigado pelo tempo e fico disponível no futuro.",
+      styleNote
+    ].join("\n");
+  }
   return [
     title, "",
     "1. ABERTURA — primeira mensagem",
