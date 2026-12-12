@@ -153,7 +153,7 @@ function outreachStyleInstructions(channel: string, tone: string): string {
     channelRules[channel] || "CANAL: adapta rigorosamente o formato, comprimento, etiqueta e estrutura ao canal selecionado (" + channel + "). Não uses um modelo genérico de email ou WhatsApp.",
     toneRules[tone] || "ESTILO: respeita o estilo selecionado (" + tone + ") em todo o vocabulário, ritmo, formalidade e comprimento.",
     "O canal determina o FORMATO; o estilo determina a VOZ. Aplica ambos simultaneamente. Não basta escrever os nomes do canal e estilo no fim: o texto tem de mudar visivelmente. Não devolvas a mesma abordagem para canais ou estilos diferentes."
-  ].join("\\n");
+  ].join("\n");
 }
 
 function sectorInstructions(category: string): string {
@@ -185,7 +185,7 @@ export const generateWithAI = createServerFn({ method: "POST" })
             role: "system",
             content:
               "És consultor sénior de prospeção comercial e estratégia digital. Responde em português de Portugal, salvo indicação contrária. " +
-              INSTRUCTIONS[data.task] + (data.task === "outreach" ? "\\n\\n" + outreachStyleInstructions(data.channel || "WhatsApp", data.tone || "Profissional") : ""),
+              INSTRUCTIONS[data.task] + (data.task === "outreach" ? "\n\n" + outreachStyleInstructions(data.channel || "WhatsApp", data.tone || "Profissional") : ""),
           },
           {
             role: "user",
