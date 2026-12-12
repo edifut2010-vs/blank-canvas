@@ -43,8 +43,36 @@ describe("website prompt business data", () => {
   });
 
   it("asks to search Google Maps for missing information", () => {
-    const result = buildWebsitePrompt({ name: "Café X", mapsUrl: "https://maps.google.com/?cid=1", hours: [] });
-    expect(result).toContain("• Telefone: NÃO DISPONÍVEL — pesquisar no Google Maps (telefone): https://maps.google.com/?cid=1");
+    const result = buildWebsitePrompt({
+      name: "Café X",
+      mapsUrl: "https://maps.google.com/?cid=1",
+      hours: [],
+    });
+    expect(result).toContain(
+      "• Telefone: NÃO DISPONÍVEL — pesquisar no Google Maps (telefone): https://maps.google.com/?cid=1",
+    );
     expect(result).toContain("pesquisar no Google Maps (horário de funcionamento)");
+  });
+
+  it("requires cinematic animations with accessible reduced-motion alternatives", () => {
+    const result = buildWebsitePrompt({ name: "Restaurante Horizonte", category: "Restaurante" });
+
+    expect(result).toContain("DIREÇÃO DE ANIMAÇÃO E EXPERIÊNCIA CINEMATOGRÁFICA");
+    expect(result).toContain("GSAP com ScrollTrigger");
+    expect(result).toContain("Lenis");
+    expect(result).toContain("Framer Motion");
+    expect(result).toContain("prefers-reduced-motion");
+    expect(result).toContain("IMPLEMENTAÇÃO OBRIGATÓRIA");
+    expect(result).not.toContain("Basilico");
+  });
+
+  it("adapts hero imagery to each business category", () => {
+    const pizzeria = buildWebsitePrompt({ name: "Pizza Nostra", category: "Pizzaria" });
+    const workshop = buildWebsitePrompt({ name: "Oficina do Vale", category: "Oficina" });
+
+    expect(pizzeria).toContain("pizzas reais, ingredientes, forno ou ambiente da pizzaria");
+    expect(workshop).toContain("veículos, reparações, equipamentos e instalações reais da oficina");
+    expect(pizzeria).toContain("Numa pizzaria mostra pizzas");
+    expect(workshop).not.toContain("pizzas reais, ingredientes, forno ou ambiente da pizzaria");
   });
 });
