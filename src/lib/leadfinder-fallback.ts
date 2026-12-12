@@ -81,6 +81,20 @@ function outreachInLanguage(lead: OfflineLead, language: string, channel: string
   }
   const styleNote = "Estilo aplicado: " + tone + ". A voz e o ritmo devem refletir este estilo em todo o texto.";
   const isShort = tone === "Muito curto";
+  const toneGreeting =
+    tone === "Amigável" ? "Olá! Espero que esteja tudo bem convosco." :
+    tone === "Direto" ? "Olá. Contacto-vos por causa da presença online da empresa." :
+    tone === "Informal" ? "Olá! Tudo bem por aí?" :
+    tone === "Persuasivo" ? "Olá! Tenho uma ideia que poderá ajudar a apresentar melhor o vosso negócio." :
+    tone === "Muito curto" ? "Olá! Posso partilhar uma ideia rápida?" :
+    "Bom dia. Espero que se encontrem bem.";
+  const toneCTA =
+    tone === "Amigável" ? "Se vos parecer útil, posso enviar uma ideia inicial sem qualquer compromisso." :
+    tone === "Direto" ? "Podemos marcar 10 minutos para avaliar se faz sentido?" :
+    tone === "Informal" ? "Que dizem? Posso enviar-vos uma ideia por aqui." :
+    tone === "Persuasivo" ? "Faz sentido vermos como esta solução pode tornar mais simples a descoberta dos vossos serviços?" :
+    tone === "Muito curto" ? "Posso enviar a ideia?" :
+    "Faria sentido agendarmos uma breve conversa para avaliar esta possibilidade?";
   if (channel === "Email") {
     return [
       "ASSUNTO: Uma ideia para a presença online da " + name, "",
@@ -104,7 +118,7 @@ function outreachInLanguage(lead: OfflineLead, language: string, channel: string
       "1. PRIMEIRA DM",
       isShort
         ? "Olá! Sou [O TEU NOME]. Tenho uma ideia simples para apresentar melhor a " + name + " online. Posso explicar?"
-        : "Olá! Tudo bem? Sou [O TEU NOME]. Encontrei a " + name + ", negócio de " + business + " em " + address + ", e gostava de colocar uma questão rápida sobre a forma como apresentam os vossos serviços/produtos online. É com alguém responsável que estou a falar?", "",
+        : toneGreeting + " Sou [O TEU NOME]. Encontrei a " + name + " (" + business + ") e gostava de colocar uma questão rápida sobre a vossa presença online. É com alguém responsável que estou a falar?", "",
       "2. SE RESPONDEREM",
       "Quais são os produtos ou serviços que gostariam que os clientes conhecessem melhor? Há algum detalhe do menu, catálogo, trabalhos ou processo de marcação que seja importante mostrar?",
       "3. PROPOSTA (só depois de perceber a necessidade)",
@@ -121,13 +135,13 @@ function outreachInLanguage(lead: OfflineLead, language: string, channel: string
     return [
       "FACEBOOK MESSENGER — conversa sugerida", "",
       "1. ABERTURA",
-      "Olá! Tudo bem? Estou a falar com a pessoa responsável pela " + name + "? Chamo-me [O TEU NOME] e encontrei o vosso negócio de " + business + " em " + address + ". Gostava de partilhar uma ideia relacionada com a vossa presença online.",
+      toneGreeting + " Estou a falar com a pessoa responsável pela " + name + "? Chamo-me [O TEU NOME] e encontrei o vosso negócio de " + business + " em " + address + ". Gostava de partilhar uma ideia relacionada com a vossa presença online.",
       "2. PERGUNTAS NATURAIS",
       "Quais são os produtos/serviços que mais gostariam de destacar? Como é que os clientes consultam atualmente essa informação e vos contactam? Existe algum detalhe que seja importante explicar melhor?",
       "3. PROPOSTA",
       "Com essa informação, poderia preparar um conceito de website adaptado à " + name + ", com conteúdo confirmado, imagens relevantes e contactos fáceis de encontrar. O objetivo é complementar os canais que já utilizam.",
       "4. PRÓXIMO PASSO",
-      "Faria sentido enviar-vos uma primeira ideia visual por aqui ou preferem uma chamada rápida?",
+      "Faria sentido enviar-vos uma primeira ideia visual por aqui ou preferem uma chamada rápida? " + toneCTA,
       "5. SEGUIMENTO",
       "Após 2–3 dias: Olá! Só queria confirmar se conseguiram ver a minha mensagem. Posso enviar um resumo curto, se for conveniente.",
       "Última mensagem: Não quero insistir. Obrigado pela atenção e continuação de bom trabalho.",
@@ -140,7 +154,7 @@ function outreachInLanguage(lead: OfflineLead, language: string, channel: string
       "1. NOTA DE LIGAÇÃO",
       isShort
         ? "Olá! Gostava de me ligar para trocar uma ideia sobre a presença digital da " + name + ". Obrigado."
-        : "Olá! Encontrei o perfil da " + name + " e gostaria de estabelecer contacto. Trabalho na criação de websites profissionais e seria interessante trocar algumas ideias sobre apresentação digital e captação de contactos.",
+        : toneGreeting + " Encontrei o perfil da " + name + " e gostaria de estabelecer contacto. Trabalho na criação de websites profissionais e seria interessante trocar algumas ideias sobre apresentação digital e captação de contactos.",
       "2. MENSAGEM APÓS ACEITAÇÃO",
       "Obrigado por aceitar o contacto. Gostava de compreender quais são as prioridades atuais da " + name + " na apresentação dos seus produtos/serviços e na comunicação com potenciais clientes.",
       "3. DESCOBERTA",
@@ -155,11 +169,11 @@ function outreachInLanguage(lead: OfflineLead, language: string, channel: string
       styleNote
     ].join("\n");
   }
-  if (channel === "WhatsApp" && isShort) {
+  if (channel === "WhatsApp") {
     return [
       "WHATSAPP — abordagem curta", "",
       "1. PRIMEIRA MENSAGEM",
-      "Olá! Estou a falar com o responsável pela " + name + "? Sou [O TEU NOME]. Tenho uma ideia para apresentar melhor o vosso negócio online. Posso explicar em poucas palavras?",
+      toneGreeting + " Estou a falar com o responsável pela " + name + "? Sou [O TEU NOME]. " + (isShort ? "Tenho uma ideia para apresentar melhor o vosso negócio online." : "Encontrei o vosso negócio de " + business + " em " + address + " e gostava de perceber como apresentam os vossos serviços online.") + " " + toneCTA,
       "2. SE HOUVER INTERESSE",
       "Quais são os produtos/serviços que mais gostariam de destacar? Há algum detalhe importante que os clientes devam conseguir consultar facilmente?",
       "3. PROPOSTA",
