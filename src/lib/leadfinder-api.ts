@@ -132,6 +132,30 @@ const INSTRUCTIONS: Record<z.infer<typeof AiSchema>["task"], string> = {
   outreach: "Cria um GUIÃO COMERCIAL COMPLETO, humano e personalizado, como uma conversa real com o proprietário. Não devolvas apenas um parágrafo. Organiza obrigatoriamente: (1) primeira mensagem curta para abrir contacto e confirmar que falas com o responsável; (2) BLOCO DE PERGUNTAS SOBRE SERVIÇOS/PRODUTOS, integrado no diálogo logo após a abertura e antes da proposta: faz perguntas naturais e específicas ao nicho para conhecer em detalhe o menu e pratos/bebidas/especialidades (restauração), serviços e tipos de reparação/equipamentos (oficinas), cortes/tratamentos (beleza), especialidades e serviços (clínicas), modalidades/planos (ginásios) ou catálogo e serviços (lojas/outros); pergunta também quais são os serviços mais procurados, diferenças, opções, preços/menu atualizado e como funciona a marcação/encomenda/orçamento quando aplicável. Inclui falas do vendedor e respostas possíveis do cliente, sem transformar a conversa num interrogatório; (3) perguntas abertas sobre como chegam clientes e como recebem pedidos; (4) resposta consultiva que liga as necessidades que o proprietário revelar a um website, sem presumir problemas; (5) proposta concreta do próximo passo, explicando que podes preparar conceito visual e estrutura e depois apresentar âmbito, prazo e preço transparentes; (6) fecho com pergunta simples e duas opções de reunião ou envio de exemplos; (7) respostas naturais a pelo menos cinco objeções comuns, sem pressão; (8) mensagem de seguimento após 2-3 dias e último seguimento educado; (9) notas para personalizar. Inclui falas do vendedor e respostas possíveis do cliente, com início, meio e fim. Adapta canal, tom, setor e idioma. Personaliza com dados reais do lead, mas nunca inventes serviços, avaliações, resultados, preços, ausência de website ou problemas. Se faltar informação, faz perguntas em vez de afirmar.",
   translate: "Traduz integralmente o GUIÃO/MENSAGEM fornecido no contexto para o idioma selecionado. Preserva todas as secções, perguntas, respostas a objeções, chamadas à ação, placeholders e a estrutura de conversa. Não resumas, não substituas por uma nova abordagem e não alteres factos. Usa linguagem natural e adequada ao canal e ao país de destino. Devolve apenas a versão traduzida.",
 };
+function outreachStyleInstructions(channel: string, tone: string): string {
+  const channelRules: Record<string, string> = {
+    WhatsApp: "CANAL WHATSAPP: escreve como uma conversa de telemóvel, natural e direta. Abre com uma mensagem curta (1–3 frases), usa parágrafos muito curtos, faz uma pergunta de cada vez e evita blocos longos, títulos de email, assunto, linguagem corporativa e listas extensas. Se apresentares um guião, divide-o em mensagens sequenciais que seriam enviadas ao longo da conversa. Termina com uma pergunta simples e fácil de responder.",
+    Email: "CANAL EMAIL: cria um email completo e pronto a enviar, com linha 'Assunto:', saudação, introdução contextual, proposta de valor em parágrafos claros, chamada à ação e assinatura. Mantém estrutura profissional e legível; não uses formato de mensagens instantâneas nem emojis em excesso. Se incluíres seguimento, apresenta-o separado do email inicial.",
+    Instagram: "CANAL INSTAGRAM DM: escreve como mensagem privada de Instagram, breve, calorosa e pouco intrusiva. A primeira DM deve caber num ecrã de telemóvel, sem assunto, sem assinatura formal e sem linguagem de email. Não afirmes que viste publicações, stories ou trabalhos específicos se essa informação não estiver no contexto. Usa uma pergunta natural para iniciar diálogo; apresenta detalhes e proposta apenas depois de resposta.",
+    Facebook: "CANAL FACEBOOK MESSENGER: usa tom conversacional e acessível, com abertura cordial, contexto breve e pergunta simples. Sem assunto ou assinatura de email. Divide a conversa em mensagens curtas e prevê respostas naturais do proprietário; evita texto demasiado comercial ou comprido.",
+    LinkedIn: "CANAL LINKEDIN: adota comunicação B2B profissional e personalizada. Separa convite/nota de ligação muito curta da mensagem posterior após aceitação. Foca oportunidade, presença digital e valor para o negócio; evita linguagem demasiado informal, emojis, pressão comercial e um pitch extenso no primeiro contacto.",
+  };
+  const toneRules: Record<string, string> = {
+    Amigável: "ESTILO AMIGÁVEL: próximo, cordial e genuíno; usa linguagem simples, empática e calorosa, sem intimidade forçada.",
+    Profissional: "ESTILO PROFISSIONAL: claro, confiante, educado e credível; evita gíria e exageros promocionais.",
+    Direto: "ESTILO DIRETO: vai rapidamente ao motivo do contacto, usa frases objetivas e elimina rodeios, mantendo educação.",
+    Informal: "ESTILO INFORMAL: linguagem descontraída e humana, como uma conversa natural, sem perder respeito nem clareza.",
+    Persuasivo: "ESTILO PERSUASIVO: destaca benefícios relevantes e perguntas que ajudam o proprietário a reconhecer valor; usa persuasão ética, sem promessas, pressão ou falsa urgência.",
+    "Muito curto": "ESTILO MUITO CURTO: reduz cada mensagem ao essencial, frases curtas e uma única chamada à ação. Não transformes a primeira mensagem num guião longo; mantém apenas a sequência mínima adequada ao canal.",
+  };
+  return [
+    "PERSONALIZAÇÃO OBRIGATÓRIA DO CANAL E ESTILO:",
+    channelRules[channel] || "CANAL: adapta rigorosamente o formato, comprimento, etiqueta e estrutura ao canal selecionado (" + channel + "). Não uses um modelo genérico de email ou WhatsApp.",
+    toneRules[tone] || "ESTILO: respeita o estilo selecionado (" + tone + ") em todo o vocabulário, ritmo, formalidade e comprimento.",
+    "O canal determina o FORMATO; o estilo determina a VOZ. Aplica ambos simultaneamente. Não basta escrever os nomes do canal e estilo no fim: o texto tem de mudar visivelmente. Não devolvas a mesma abordagem para canais ou estilos diferentes."
+  ].join("\\n");
+}
+
 function sectorInstructions(category: string): string {
   const c = category.toLocaleLowerCase("pt-PT");
   if (/restaurante|café|pastelaria|pizzaria|hamburg|padaria|bar|comida/.test(c)) return "SETOR ALIMENTAR: prioriza pratos, bebidas, apresentação, ambiente, menu visual, reservas ou takeaway apenas se confirmados.";
@@ -161,7 +185,7 @@ export const generateWithAI = createServerFn({ method: "POST" })
             role: "system",
             content:
               "És consultor sénior de prospeção comercial e estratégia digital. Responde em português de Portugal, salvo indicação contrária. " +
-              INSTRUCTIONS[data.task],
+              INSTRUCTIONS[data.task] + (data.task === "outreach" ? "\\n\\n" + outreachStyleInstructions(data.channel || "WhatsApp", data.tone || "Profissional") : ""),
           },
           {
             role: "user",
